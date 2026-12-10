@@ -16,3 +16,7 @@ Data comes from TruckNav's telemetry WebSocket (`ws://<PC>:30001`); the map from
 4. Allow ports 8628 and 30001 through Windows Firewall on the PC.
 
 Written for a head unit built from [ats-headunit](https://github.com/packerd658/ats-headunit) with a Carsifi wireless adapter, but works with any Android Auto screen.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
