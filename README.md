@@ -17,6 +17,16 @@ Data comes from TruckNav's telemetry WebSocket (`ws://<PC>:30001`); the map from
 
 Written for a head unit built from [ats-headunit](https://github.com/packerd658/ats-headunit) with a Carsifi wireless adapter, but works with any Android Auto screen.
 
+## Screenshots
+
+> These are **mockups** of the car screens, drawn to match what the app shows. Real screenshots will replace them once the head unit is running.
+
+![Map screen: TruckNav map with route card, speed, speed limit and fuel](docs/ats-map.png)
+
+| Truck | Job |
+|---|---|
+| ![Truck screen](docs/ats-truck.png) | ![Job screen](docs/ats-job.png) |
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
