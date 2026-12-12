@@ -1,4 +1,12 @@
+import java.util.Properties
+
 plugins { id("com.android.application") }
+
+// Play Store upload key. It lives outside the repo; without it, release builds are unsigned.
+val uploadKey = Properties().apply {
+    val f = File(System.getProperty("user.home"), ".play-signing/upload.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
+}
 
 android {
     namespace = "com.mason.atsdrive"
@@ -6,9 +14,18 @@ android {
     defaultConfig {
         applicationId = "com.mason.atsdrive"
         minSdk = 29
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 36
+        versionCode = 2
+        versionName = "1.1"
+    }
+    if (uploadKey.isNotEmpty()) {
+        signingConfigs.create("upload") {
+            storeFile = file(uploadKey.getProperty("storeFile"))
+            storePassword = uploadKey.getProperty("storePassword")
+            keyAlias = uploadKey.getProperty("keyAlias")
+            keyPassword = uploadKey.getProperty("keyPassword")
+        }
+        buildTypes.getByName("release").signingConfig = signingConfigs.getByName("upload")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

@@ -67,14 +67,15 @@ public final class SettingsActivity extends Activity {
 
         col.addView(label("\nSetup", 17, true));
         col.addView(label(
-                "1. Android Auto → Settings → tap Version 10 times → ⋮ Developer settings → turn on "
-                + "\"Unknown sources\". Without this, Android Auto hides sideloaded apps.\n"
+                "1. Install ATS Drive from Google Play. Android Auto hides copies installed from an APK, "
+                + "even with \"Unknown sources\" on.\n"
                 + "2. Android Auto → Settings → Customize launcher → make sure ATS Drive is ticked.\n"
                 + "3. On the PC: keep TruckNav running (it serves the map on 8628 and telemetry on 30001) "
                 + "and allow both ports through Windows Firewall.\n"
                 + "4. Connect to the head unit (Pixel 4 XL through the Carsifi) and open ATS Drive.", 14, false));
 
         ScrollView sv = new ScrollView(this);
+        sv.setFitsSystemWindows(true);   // Android 15+ draws under the title bar and keyboard otherwise
         sv.addView(col);
         setContentView(sv);
     }

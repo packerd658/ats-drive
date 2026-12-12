@@ -12,7 +12,7 @@ Data comes from TruckNav's telemetry WebSocket (`ws://<PC>:30001`); the map from
 ## Setup
 1. Build with `gradlew assembleDebug` (JDK 17+) and install the APK on your phone.
 2. Open ATS Drive on the phone, enter the PC's address and tap **Save and test connection**.
-3. Android Auto → Settings → tap Version 10 times → ⋮ Developer settings → turn on **Unknown sources**.
+3. To see it in Android Auto, it has to be installed from Google Play; see [Getting it into Android Auto](#getting-it-into-android-auto).
 4. Allow ports 8628 and 30001 through Windows Firewall on the PC.
 
 Written for a head unit built from [ats-headunit](https://github.com/packerd658/ats-headunit), wired or through a Carsifi wireless adapter, but works with any Android Auto screen. Wired is easiest: the phone stays on your home Wi-Fi, so it reaches the PC directly. With a wireless adapter the phone's Wi-Fi may join the adapter instead; then put the PC's Tailscale address in the fallback setting.
@@ -26,6 +26,12 @@ Written for a head unit built from [ats-headunit](https://github.com/packerd658/
 | Truck | Job |
 |---|---|
 | ![Truck screen](docs/ats-truck.png) | ![Job screen](docs/ats-job.png) |
+
+## Getting it into Android Auto
+
+Android Auto only lists apps of this kind when they come from Google Play; its **Unknown sources** setting [doesn't apply to them](https://developer.android.com/training/cars/testing). An APK installed by hand opens on the phone but never appears on the car screen. To run your own build, upload it to the **Internal testing** track of your own Play Console account (change `applicationId` first, since every app on Play needs its own) and install it from the test link. Uninstall any hand-installed copy before that; the two are signed differently.
+
+`gradlew bundleRelease` makes the bundle to upload. It is signed if `~/.play-signing/upload.properties` exists with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`.
 
 ## License
 

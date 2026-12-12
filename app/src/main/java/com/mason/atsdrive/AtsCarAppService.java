@@ -10,7 +10,7 @@ public final class AtsCarAppService extends CarAppService {
     @NonNull
     @Override
     public HostValidator createHostValidator() {
-        // Sideloaded personal app: accept any host (Android Auto, or the Desktop Head Unit for testing).
+        // Personal app: accept any host (Android Auto, or the Desktop Head Unit for testing).
         return HostValidator.ALLOW_ALL_HOSTS_VALIDATOR;
     }
 
